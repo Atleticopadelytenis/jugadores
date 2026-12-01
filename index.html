@@ -261,16 +261,20 @@ footer b{color:var(--fg);font-weight:600}
 
 <script>
 /* ====== DATOS DEL CLUB (copiados de la planilla "Categorias") ====== */
-const CLUB = { actualizado: "30/11/2026", porPagina: 20 };
+const CLUB = { actualizado: "01/12/2026", porPagina: 20 };
 const CATEGORIAS = [["4ta","Cuarta"],["5ta","Quinta"],["6ta","Sexta"],["7ma","Séptima"],["8va","Octava"]];
 /* Partidos del Torneo Largo del Millón: copiados de la hoja "Partidos" */
 const PARTIDOS = [
   {"fecha": "2026-11-19", "dia": "Jueves 19", "hora": "21:30", "categoria": "5ta", "pareja1": "Juan Barberia / Bruno Demarchi", "pareja2": "Nelson Ortiz / Gaston Zorrilla", "fase": "Octavos de final"},
-  {"fecha": "2026-11-23", "dia": "Lunes 23", "hora": "18:00", "categoria": "8va", "pareja1": "Matias Changala / Nicolas Figueroa", "pareja2": "Matias Scifo / Fernando Camelino", "fase": "Cuartos de final"},
-  {"fecha": "2026-11-25", "dia": "Miércoles 25", "hora": "21:00", "categoria": "6ta", "pareja1": "Sergio Silvero / Gaston Sanchez", "pareja2": "Walter Montiel / Leo Sarco", "fase": "Octavos de final"},
-  {"fecha": "2026-11-25", "dia": "Miércoles 25", "hora": "21:30", "categoria": "6ta", "pareja1": "Leo Molina / Diego Rosas", "pareja2": "Alberto Toledo / Matias Gonzalez", "fase": "Cuartos de final"},
   {"fecha": "2026-11-26", "dia": "Jueves 26", "hora": "18:00", "categoria": "6ta", "pareja1": "Sebastian Gomez / Pablo Marino", "pareja2": "Braian Barbieris / Nicolas de Luca", "fase": "Cuartos de final"},
-  {"fecha": "2026-11-29", "dia": "Domingo 29", "hora": "17:00", "categoria": "7ma", "pareja1": "Gabriel Miranda / Jose Negro", "pareja2": "Javier Arequipa / Patricio Martinez", "fase": "Cuartos de final"}
+  {"fecha": "2026-11-29", "dia": "Domingo 29", "hora": "17:00", "categoria": "7ma", "pareja1": "Gabriel Miranda / Jose Negro", "pareja2": "Javier Arequipa / Patricio Martinez", "fase": "Cuartos de final"},
+  {"fecha": "2026-12-02", "dia": "Miércoles 2", "hora": "21:30", "categoria": "5ta", "pareja1": "Walter Aguero / Axel Morales", "pareja2": "Javi Khorasanoglu / Joaco Ferreyra", "fase": "Cuartos de final"},
+  {"fecha": "2026-12-02", "dia": "Miércoles 2", "hora": "21:30", "categoria": "6ta", "pareja1": "Sergio Silvero / Gaston Sanchez", "pareja2": "Carlos Marino / Pablo Migliarini", "fase": "Cuartos de final"},
+  {"fecha": "2026-12-03", "dia": "Jueves 3", "hora": "21:30", "categoria": "5ta", "pareja1": "Sandro Gomez / Ale Casanova", "pareja2": "Nelson Ortiz / Gaston Zorrilla", "fase": "Cuartos de final"},
+  {"fecha": "2026-12-04", "dia": "Viernes 4", "hora": "20:00", "categoria": "5ta", "pareja1": "Nico Chehin / Tano", "pareja2": "Hugo Curuchet / Dani Campos", "fase": "Cuartos de final"},
+  {"fecha": "2026-12-04", "dia": "Viernes 4", "hora": "20:00", "categoria": "7ma", "pareja1": "Gonza Fabro / Gonza Calandra", "pareja2": "Seba Albertarelli / Joaquin Soria", "fase": "Cuartos de final"},
+  {"fecha": "2026-12-04", "dia": "Viernes 4", "hora": "20:00", "categoria": "8va", "pareja1": "Matias Changala / Nico Figueroa", "pareja2": "Alberto Pitronaci / Marcos Barbagelatta", "fase": "Semifinal"},
+  {"fecha": "2026-12-04", "dia": "Viernes 4", "hora": "20:00", "categoria": "8va", "pareja1": "Lazaro / Leo Pontaquarto", "pareja2": "Juan Pablo Rios / Tomas Netto", "fase": "Semifinal"}
 ];
 /* Cronograma semanal: copiado de la hoja "CRONOGRAMA" (dia: 0 = lunes) */
 const CRONOGRAMA = [
