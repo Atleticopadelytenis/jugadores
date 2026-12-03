@@ -76,6 +76,12 @@ img{max-width:100%}
 .pager .dots{color:var(--muted);padding:0 4px}
 button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--rojo);outline-offset:2px}
 
+@media (min-width:561px){.barra-2{grid-template-columns:2fr 1fr}}
+.deportes{background:var(--rojo-hondo)}
+.deportes .wrap{display:flex;gap:8px;padding-block:0 12px}
+.deportes a{flex:1;max-width:220px;text-align:center;text-decoration:none;font:800 1rem var(--display);letter-spacing:.04em;text-transform:uppercase;color:var(--on-rojo);padding:10px 14px;border-radius:10px;border:1.5px solid rgba(255,255,255,.35)}
+.deportes a[aria-current="true"]{background:var(--on-rojo);color:var(--rojo-hondo);border-color:var(--on-rojo)}
+.deportes a:focus-visible{outline:2px solid var(--on-rojo);outline-offset:2px}
 .tabs{background:var(--rojo-hondo);border-top:1px solid rgba(255,255,255,.15)}
 .tabs .wrap{display:flex;gap:4px}
 .tabs a{color:var(--on-rojo);text-decoration:none;font:600 .95rem var(--display);padding:10px 14px;opacity:.75;border-bottom:3px solid transparent}
@@ -154,17 +160,23 @@ footer b{color:var(--fg);font-weight:600}
 </head>
 <body>
 <header class="top"><div class="wrap"><img src="logo-white.png" alt=""><b>Atlético Pádel y Tenis</b></div></header>
+<nav class="deportes" aria-label="Deporte"><div class="wrap">
+  <a href="#padel" data-deporte="padel">Pádel</a>
+  <a href="#tenis" data-deporte="tenis">Tenis</a>
+</div></nav>
 <nav class="tabs" aria-label="Secciones"><div class="wrap">
-  <a href="#jugadores" data-vista="jugadores">Jugadores</a>
-  <a href="#partidos" data-vista="partidos">Partidos</a>
-  <a href="#llaves" data-vista="llaves">Llaves pádel</a>
-  <a href="#tenis" data-vista="tenis">Llaves tenis</a>
-  <a href="#cronograma" data-vista="cronograma">Cronograma</a>
+  <a href="#jugadores" data-vista="jugadores" data-dep="padel">Jugadores</a>
+  <a href="#partidos" data-vista="partidos" data-dep="padel">Partidos</a>
+  <a href="#llaves" data-vista="llaves" data-dep="padel">Llaves</a>
+  <a href="#cronograma" data-vista="cronograma" data-dep="padel">Cronograma</a>
+  <a href="#tenis-jugadores" data-vista="tjugadores" data-dep="tenis">Jugadores</a>
+  <a href="#tenis-partidos" data-vista="tpartidos" data-dep="tenis">Partidos</a>
+  <a href="#tenis-llaves" data-vista="tenis" data-dep="tenis">Llaves</a>
 </div></nav>
 
 <div id="vista-jugadores">
 <section class="intro"><div class="wrap">
-  <p class="eyebrow">Comunidad del club</p>
+  <p class="eyebrow">Pádel · Comunidad del club</p>
   <h1>Jugadores</h1>
   <p class="sub">Todas las jugadoras y jugadores de pádel del club y la categoría en la que juegan.</p>
 </div></section>
@@ -202,7 +214,7 @@ footer b{color:var(--fg);font-weight:600}
 <div id="vista-llaves" hidden>
 <section class="intro"><div class="wrap">
   <p class="eyebrow">Torneo Largo del Millón</p>
-  <h1>Llaves pádel</h1>
+  <h1>Llaves</h1>
   <p class="sub">Los cruces de cada categoría de pádel y quién va pasando de ronda.</p>
 </div></section>
 <section class="filtros"><div class="wrap">
@@ -214,13 +226,44 @@ footer b{color:var(--fg);font-weight:600}
 <div id="vista-tenis" hidden>
 <section class="intro"><div class="wrap">
   <p class="eyebrow">Torneo de Apertura</p>
-  <h1>Llaves tenis</h1>
+  <h1>Llaves</h1>
   <p class="sub">Las llaves del torneo de tenis del club: elegí la categoría y seguí quién va pasando de ronda.</p>
 </div></section>
 <section class="filtros"><div class="wrap">
   <div class="chips" id="cats-tenis" role="group" aria-label="Categoría de tenis"></div>
 </div></section>
 <main class="wrap" id="llave-tenis"></main>
+</div>
+
+<div id="vista-tjugadores" hidden>
+<section class="intro"><div class="wrap">
+  <p class="eyebrow">Tenis · Comunidad del club</p>
+  <h1>Jugadores</h1>
+  <p class="sub">Todas las jugadoras y jugadores de tenis del club y la categoría en la que juegan.</p>
+</div></section>
+<section class="filtros"><div class="wrap">
+  <div class="barra barra-2" role="search">
+    <div class="campo"><label for="tq">Buscar nombre</label><input id="tq" type="search" placeholder="Ej: Agustin" autocomplete="off"></div>
+    <div class="campo"><label for="tcat">Categoría</label><select id="tcat"></select></div>
+  </div>
+  <p class="contador" id="tcontador" aria-live="polite"></p>
+</div></section>
+<main class="wrap"><ul class="grilla" id="tgrilla"></ul></main>
+</div>
+
+<div id="vista-tpartidos" hidden>
+<section class="intro"><div class="wrap">
+  <p class="eyebrow">Tenis</p>
+  <h1>Partidos</h1>
+  <p class="sub">Los próximos partidos de tenis, por día y horario.</p>
+</div></section>
+<section class="filtros"><div class="wrap">
+  <div class="barra barra-1" role="search">
+    <div class="campo"><label for="tcatp">Categoría</label><select id="tcatp"></select></div>
+  </div>
+  <p class="contador" id="tcontador-p" aria-live="polite"></p>
+</div></section>
+<main class="wrap" id="tlista-partidos"></main>
 </div>
 
 <div id="vista-cronograma" hidden>
@@ -261,7 +304,7 @@ footer b{color:var(--fg);font-weight:600}
 
 <script>
 /* ====== DATOS DEL CLUB (copiados de la planilla "Categorias") ====== */
-const CLUB = { actualizado: "02/12/2026", porPagina: 20 };
+const CLUB = { actualizado: "03/12/2026", porPagina: 20 };
 const CATEGORIAS = [["4ta","Cuarta"],["5ta","Quinta"],["6ta","Sexta"],["7ma","Séptima"],["8va","Octava"]];
 /* Partidos del Torneo Largo del Millón: copiados de la hoja "Partidos" */
 const PARTIDOS = [
@@ -290,6 +333,8 @@ const CRONOGRAMA = [
   {"dia": 6, "desde": "18:30", "hasta": "", "tipo": "Cancha abierta", "detalle": "Caballeros 5TA/6TA"}
 ];
 /* Llaves del Torneo Largo del Millón: copiadas de la hoja "CRUCES" */
+const JUGADORES_TENIS = [{"nombre": "Agustin", "apellido": "Correa", "categoria": "Primera"}, {"nombre": "Ignacio", "apellido": "Damonte", "categoria": "Primera"}, {"nombre": "Rodolfo", "apellido": "Mosquera", "categoria": "Primera"}, {"nombre": "Alex", "apellido": "Spolidori", "categoria": "Primera"}, {"nombre": "Joaquin", "apellido": "Jimena", "categoria": "Primera"}, {"nombre": "Alfredo", "apellido": "Gentile", "categoria": "Primera"}, {"nombre": "Mateo", "apellido": "Cassasnova", "categoria": "Primera"}, {"nombre": "Pablo", "apellido": "Pissani", "categoria": "Primera"}, {"nombre": "Santiago", "apellido": "Lindoso", "categoria": "Primera"}, {"nombre": "Axel", "apellido": "Faks", "categoria": "Primera"}, {"nombre": "Agustin", "apellido": "Fernandez", "categoria": "Segunda"}, {"nombre": "Leandro", "apellido": "Rodriguez", "categoria": "Segunda"}, {"nombre": "Alfredo", "apellido": "Figueredo", "categoria": "Segunda"}, {"nombre": "Agustin", "apellido": "Romano", "categoria": "Segunda"}, {"nombre": "Guillermo", "apellido": "Navarro", "categoria": "Segunda"}, {"nombre": "Ian", "apellido": "Pandis", "categoria": "Segunda"}, {"nombre": "Nicolas", "apellido": "Szymek", "categoria": "Segunda"}, {"nombre": "Hugo", "apellido": "Aravi", "categoria": "Segunda"}, {"nombre": "Ignacio", "apellido": "Longo", "categoria": "Segunda"}, {"nombre": "Maximiliano", "apellido": "Rodriguez", "categoria": "Tercera"}, {"nombre": "Pablo", "apellido": "Hassan", "categoria": "Tercera"}, {"nombre": "Fernando", "apellido": "Raiponeri", "categoria": "Tercera"}, {"nombre": "Guillermo", "apellido": "Navarro", "categoria": "Tercera"}, {"nombre": "Nicolas", "apellido": "Szymek", "categoria": "Tercera"}, {"nombre": "Mario", "apellido": "Avanzo", "categoria": "Tercera"}, {"nombre": "Ignacio", "apellido": "Longo", "categoria": "Tercera"}, {"nombre": "Javier", "apellido": "Voigt", "categoria": "Tercera"}, {"nombre": "Juan", "apellido": "Ramirez", "categoria": "Tercera"}, {"nombre": "Leandro", "apellido": "Skladnik", "categoria": "Tercera"}, {"nombre": "Patricio", "apellido": "Geoghegan", "categoria": "Tercera"}, {"nombre": "Alejandro", "apellido": "Garcia", "categoria": "Tercera"}, {"nombre": "Fernando", "apellido": "Lucero", "categoria": "Tercera"}, {"nombre": "Maximiliano", "apellido": "Rodriguez", "categoria": "Cuarta"}, {"nombre": "Pablo", "apellido": "Hassan", "categoria": "Cuarta"}, {"nombre": "Marcelo", "apellido": "Perez", "categoria": "Cuarta"}];
+const PARTIDOS_TENIS = [];
 const LLAVES_TENIS = [{"categoria": "Primera", "rondas": ["Octavos", "Cuartos", "Semifinal", "Final", "Campeón"], "recuadros": [{"ronda": 0, "fila": 2, "jugadores": ["Agustin Correa"], "estado": "gana"}, {"ronda": 0, "fila": 6, "jugadores": ["Joaquin Jimena"], "estado": "pierde"}, {"ronda": 0, "fila": 12, "jugadores": ["Axel Faks"], "estado": "pierde"}, {"ronda": 0, "fila": 16, "jugadores": ["Santiago Lindoso"], "estado": "gana"}, {"ronda": 0, "fila": 22, "jugadores": ["Alfredo Figueredo"], "estado": "gana"}, {"ronda": 0, "fila": 26, "jugadores": ["Ignacio Damonte"], "estado": "pierde"}, {"ronda": 0, "fila": 33, "jugadores": ["Santi Yofre"], "estado": "gana"}, {"ronda": 0, "fila": 37, "jugadores": ["Thiago de Cellis"], "estado": "pierde"}, {"ronda": 1, "fila": 0, "jugadores": ["Alfredo Gentile"], "estado": "pierde"}, {"ronda": 1, "fila": 4, "jugadores": ["Agustin Correa"], "estado": "gana"}, {"ronda": 1, "fila": 10, "jugadores": ["Pablo Pissani"]}, {"ronda": 1, "fila": 14, "jugadores": ["Santiago Lindoso"]}, {"ronda": 1, "fila": 20, "jugadores": ["Rodolfo Mosquera"]}, {"ronda": 1, "fila": 24, "jugadores": ["Alfredo Figueredo"]}, {"ronda": 1, "fila": 31, "jugadores": ["Mateo Casanovas"]}, {"ronda": 1, "fila": 35, "jugadores": ["Santi Yofre"]}, {"ronda": 2, "fila": 2, "jugadores": ["Agustin Correa"]}, {"ronda": 2, "fila": 12, "jugadores": [], "nota": "Domingo 6"}, {"ronda": 2, "fila": 22, "jugadores": []}, {"ronda": 2, "fila": 33, "jugadores": [], "nota": "Domingo 6"}, {"ronda": 3, "fila": 7, "jugadores": []}, {"ronda": 3, "fila": 28, "jugadores": []}, {"ronda": 4, "fila": 17, "jugadores": []}], "enlaces": [{"de": [0, 1], "a": 9}, {"de": [2, 3], "a": 11}, {"de": [4, 5], "a": 13}, {"de": [6, 7], "a": 15}, {"de": [8, 9], "a": 16}, {"de": [10, 11], "a": 17}, {"de": [12, 13], "a": 18}, {"de": [14, 15], "a": 19}, {"de": [16, 17], "a": 20}, {"de": [18, 19], "a": 21}, {"de": [20, 21], "a": 22}], "etiquetas": []}, {"categoria": "Segunda", "rondas": ["Cuartos", "Semifinal", "Final", "Campeón"], "recuadros": [{"ronda": 0, "fila": 0, "jugadores": ["Gonzalo Cerda"], "estado": "gana"}, {"ronda": 0, "fila": 4, "jugadores": ["Ignacio Longo"], "estado": "pierde"}, {"ronda": 0, "fila": 10, "jugadores": ["Guillermo Navarro"], "estado": "gana"}, {"ronda": 0, "fila": 14, "jugadores": ["Ian Pandis"], "estado": "pierde"}, {"ronda": 0, "fila": 20, "jugadores": ["Hugo Aravi"], "estado": "gana"}, {"ronda": 0, "fila": 24, "jugadores": ["Nicolas Szymek"], "estado": "pierde"}, {"ronda": 0, "fila": 31, "jugadores": ["Alfredo Figueredo"], "estado": "gana"}, {"ronda": 0, "fila": 35, "jugadores": ["Agustin Romano"], "estado": "pierde"}, {"ronda": 1, "fila": 2, "jugadores": ["Gonzalo Cerda"], "estado": "gana"}, {"ronda": 1, "fila": 12, "jugadores": ["Guillermo Navarro"], "estado": "pierde"}, {"ronda": 1, "fila": 22, "jugadores": ["Hugo Aravi"]}, {"ronda": 1, "fila": 33, "jugadores": ["Alfredo Figueredo"]}, {"ronda": 2, "fila": 7, "jugadores": ["Gonzalo Cerda"]}, {"ronda": 2, "fila": 28, "jugadores": []}, {"ronda": 3, "fila": 17, "jugadores": []}], "enlaces": [{"de": [0, 1], "a": 8}, {"de": [2, 3], "a": 9}, {"de": [4, 5], "a": 10}, {"de": [6, 7], "a": 11}, {"de": [8, 9], "a": 12}, {"de": [10, 11], "a": 13}, {"de": [12, 13], "a": 14}], "etiquetas": []}, {"categoria": "Tercera", "rondas": ["Octavos", "Cuartos", "Semifinal", "Final", "Campeón"], "recuadros": [{"ronda": 0, "fila": 2, "jugadores": ["Ignacio Longo"]}, {"ronda": 0, "fila": 6, "jugadores": ["Pablo Escobar"]}, {"ronda": 0, "fila": 12, "jugadores": ["Nicolas Szymek"], "estado": "gana"}, {"ronda": 0, "fila": 16, "jugadores": ["Libre"], "estado": "pierde"}, {"ronda": 0, "fila": 22, "jugadores": ["Alejandro Garcia"], "estado": "gana"}, {"ronda": 0, "fila": 26, "jugadores": ["Marcelo Perez"], "estado": "pierde"}, {"ronda": 0, "fila": 33, "jugadores": ["Juan Ramirez"], "estado": "gana"}, {"ronda": 0, "fila": 37, "jugadores": ["Gabriel Becadilla"], "estado": "pierde"}, {"ronda": 1, "fila": 0, "jugadores": ["Mario Avanzo"]}, {"ronda": 1, "fila": 4, "jugadores": []}, {"ronda": 1, "fila": 10, "jugadores": ["Javier Voigt"], "estado": "gana"}, {"ronda": 1, "fila": 14, "jugadores": ["Nicolas Szymek"], "estado": "pierde"}, {"ronda": 1, "fila": 20, "jugadores": ["Leandro Sklandnik"], "estado": "gana"}, {"ronda": 1, "fila": 24, "jugadores": ["Alejandro Garcia"], "estado": "pierde"}, {"ronda": 1, "fila": 31, "jugadores": ["Fernando Lucero"], "estado": "gana"}, {"ronda": 1, "fila": 35, "jugadores": ["Juan Ramirez"], "estado": "pierde"}, {"ronda": 2, "fila": 2, "jugadores": []}, {"ronda": 2, "fila": 12, "jugadores": ["Javier Voigt"]}, {"ronda": 2, "fila": 22, "jugadores": ["Leandro Sklandnik"]}, {"ronda": 2, "fila": 33, "jugadores": ["Fernando Lucero"]}, {"ronda": 3, "fila": 7, "jugadores": []}, {"ronda": 3, "fila": 28, "jugadores": [], "nota": "Viernes 4"}, {"ronda": 4, "fila": 17, "jugadores": []}], "enlaces": [{"de": [0, 1], "a": 9}, {"de": [2, 3], "a": 11}, {"de": [4, 5], "a": 13}, {"de": [6, 7], "a": 15}, {"de": [8, 9], "a": 16}, {"de": [10, 11], "a": 17}, {"de": [12, 13], "a": 18}, {"de": [14, 15], "a": 19}, {"de": [16, 17], "a": 20}, {"de": [18, 19], "a": 21}, {"de": [20, 21], "a": 22}], "etiquetas": []}];
 const LLAVES = [{"categoria": "5ta", "rondas": ["16avos", "Octavos", "Cuartos", "Semifinal", "Final", "Campeón"], "recuadros": [{"ronda": 0, "fila": 2, "jugadores": ["Gabriel Miño", "Sergio Silvero"], "estado": "pierde"}, {"ronda": 0, "fila": 6, "jugadores": ["Eugenio Colombini", "Juani García Haymes"], "estado": "gana"}, {"ronda": 1, "fila": 0, "jugadores": ["Sandro Gomez", "Alejandro Casanova"], "estado": "gana"}, {"ronda": 1, "fila": 4, "jugadores": ["Eugenio Colombini", "Juani García Haymes"], "estado": "pierde"}, {"ronda": 1, "fila": 8, "jugadores": ["Nelson Ortiz", "Gaston Zorrilla"], "estado": "gana"}, {"ronda": 1, "fila": 12, "jugadores": ["Juan Barberia", "Bruno Demarchi"], "estado": "pierde"}, {"ronda": 1, "fila": 16, "jugadores": ["Fernando Cardenas", "Federico Arias"], "estado": "gana"}, {"ronda": 1, "fila": 20, "jugadores": ["Hernan Lanosa", "Cristian Lopez"], "estado": "pierde"}, {"ronda": 1, "fila": 24, "jugadores": ["Pablo Migliarini", "Ale Mancini"], "estado": "pierde"}, {"ronda": 1, "fila": 28, "jugadores": ["Santi Bianchi", "Diego Guarniolo"], "estado": "gana"}, {"ronda": 1, "fila": 32, "jugadores": ["Walter Aguero", "Axel Morales"], "estado": "gana"}, {"ronda": 1, "fila": 36, "jugadores": ["David Mateu", "Santi Zarate"], "estado": "pierde"}, {"ronda": 1, "fila": 40, "jugadores": ["Joaco Ferreyra", "Javier Khorasanoglu"], "estado": "gana"}, {"ronda": 1, "fila": 44, "jugadores": ["Alex Graneros", "Kevin Ramirez"], "estado": "pierde"}, {"ronda": 1, "fila": 48, "jugadores": ["Seba Underner", "Pablo Marino"], "estado": "pierde"}, {"ronda": 1, "fila": 52, "jugadores": ["Hugo Curuchet", "Dani Campos"], "estado": "gana"}, {"ronda": 1, "fila": 56, "jugadores": ["Nico Chehin", "Luciano Perrone"], "estado": "gana"}, {"ronda": 1, "fila": 60, "jugadores": ["Francisco Klapputh", "Francor Soria"], "estado": "pierde"}, {"ronda": 2, "fila": 2, "jugadores": ["Sandro Gomez", "Alejandro Casanova"]}, {"ronda": 2, "fila": 10, "jugadores": ["Nelson Ortiz", "Gaston Zorrilla"]}, {"ronda": 2, "fila": 18, "jugadores": ["Fer Cardenas", "Fede Arias"]}, {"ronda": 2, "fila": 26, "jugadores": ["Santi Bianchi", "Diego Guarniolo"]}, {"ronda": 2, "fila": 34, "jugadores": ["Walter Aguero", "Axel Morales"], "estado": "gana"}, {"ronda": 2, "fila": 42, "jugadores": ["Joaco Ferreyra", "Javier Khorasanoglu"], "estado": "pierde"}, {"ronda": 2, "fila": 50, "jugadores": ["Hugo Curuchet", "Dani Campos"]}, {"ronda": 2, "fila": 58, "jugadores": ["Nico Chehin", "Luciano Perrone"]}, {"ronda": 3, "fila": 6, "jugadores": [], "nota": "Jueves 3"}, {"ronda": 3, "fila": 22, "jugadores": [], "nota": "Miércoles 9"}, {"ronda": 3, "fila": 38, "jugadores": ["Walter Aguero", "Axel Morales"]}, {"ronda": 3, "fila": 54, "jugadores": [], "nota": "Viernes 4"}, {"ronda": 4, "fila": 14, "jugadores": []}, {"ronda": 4, "fila": 46, "jugadores": []}, {"ronda": 5, "fila": 31, "jugadores": [], "nota": "Domingo 13"}], "enlaces": [{"de": [0, 1], "a": 3}, {"de": [2, 3], "a": 18}, {"de": [4, 5], "a": 19}, {"de": [6, 7], "a": 20}, {"de": [8, 9], "a": 21}, {"de": [10, 11], "a": 22}, {"de": [12, 13], "a": 23}, {"de": [14, 15], "a": 24}, {"de": [16, 17], "a": 25}, {"de": [18, 19], "a": 26}, {"de": [20, 21], "a": 27}, {"de": [22, 23], "a": 28}, {"de": [24, 25], "a": 29}, {"de": [26, 27], "a": 30}, {"de": [28, 29], "a": 31}, {"de": [30, 31], "a": 32}], "etiquetas": []}, {"categoria": "6ta", "rondas": ["16avos", "Octavos", "Cuartos", "Semifinal", "Final", "Campeón"], "recuadros": [{"ronda": 0, "fila": 2, "jugadores": ["Santi Stroia", "Carlos"], "estado": "pierde"}, {"ronda": 0, "fila": 6, "jugadores": ["Jorge Andrés Olivero", "Alejandro Rosa"], "estado": "gana"}, {"ronda": 0, "fila": 10, "jugadores": ["Matías Etchart", "Agustín Buiani"], "estado": "pierde"}, {"ronda": 0, "fila": 14, "jugadores": ["Gaston Ezequiel Sanchez", "Sergio Gabriel Silvero"], "estado": "gana"}, {"ronda": 1, "fila": 0, "jugadores": ["Pablo Migliarini", "Carlos Marino"], "estado": "gana"}, {"ronda": 1, "fila": 4, "jugadores": ["Jorge Andres Olivero", "Alejandro Rosa"], "estado": "pierde"}, {"ronda": 1, "fila": 8, "jugadores": ["Walter Montiel", "Martin Jurado"], "estado": "pierde"}, {"ronda": 1, "fila": 12, "jugadores": ["Gaston Ezequiel Sanchez", "Sergio Gabriel Silvero"], "estado": "gana"}, {"ronda": 1, "fila": 16, "jugadores": ["Etchecooar Germán", "Buezas Daniel"], "estado": "pierde"}, {"ronda": 1, "fila": 20, "jugadores": ["Diego Rosa", "Leo Molina"], "estado": "gana"}, {"ronda": 1, "fila": 24, "jugadores": ["Alberto Toledo", "Matias Gonzalez"], "estado": "gana"}, {"ronda": 1, "fila": 28, "jugadores": ["Javier Martinez", "Javier Stroia"], "estado": "pierde"}, {"ronda": 1, "fila": 32, "jugadores": ["Tobi Brun", "Santi Milistrelli"], "estado": "pierde"}, {"ronda": 1, "fila": 36, "jugadores": ["Pablo Marino", "Sebastian Gomez"], "estado": "gana"}, {"ronda": 1, "fila": 40, "jugadores": ["Nicolás de Luca", "Brian Barbieris"], "estado": "gana"}, {"ronda": 1, "fila": 44, "jugadores": ["Daniel Rossi", "Nicolas Blanco"], "estado": "pierde"}, {"ronda": 1, "fila": 48, "jugadores": ["Lucas Lopez", "Fede Ligorria"], "estado": "pierde"}, {"ronda": 1, "fila": 52, "jugadores": ["Ariel Malagoli", "Cristian Zerzer"], "estado": "gana"}, {"ronda": 1, "fila": 56, "jugadores": ["Agustin Fabaro", "Agustin Tanzi"], "estado": "pierde"}, {"ronda": 1, "fila": 60, "jugadores": ["Horacio Jerez", "Carlos Lucio"], "estado": "gana"}, {"ronda": 2, "fila": 2, "jugadores": ["Pablo Migliarini", "Carlos Marino"]}, {"ronda": 2, "fila": 10, "jugadores": ["Gaston Ezequiel Sanchez", "Sergio Gabriel Silvero"]}, {"ronda": 2, "fila": 18, "jugadores": ["Diego Rosa", "Leo Molina"], "estado": "pierde"}, {"ronda": 2, "fila": 26, "jugadores": ["Alberto Toledo", "Matias Gonzalez"], "estado": "gana"}, {"ronda": 2, "fila": 34, "jugadores": ["Pablo Marino", "Sebastian Gomez"], "estado": "pierde"}, {"ronda": 2, "fila": 42, "jugadores": ["Nicolás de Luca", "Brian Barbieris"], "estado": "gana"}, {"ronda": 2, "fila": 50, "jugadores": ["Ariel Malagoli", "Cristian Zerzer"], "estado": "pierde"}, {"ronda": 2, "fila": 58, "jugadores": ["Horacio Jerez", "Carly Lucio"], "estado": "gana"}, {"ronda": 3, "fila": 6, "jugadores": [], "nota": "Martes 8"}, {"ronda": 3, "fila": 22, "jugadores": ["Alberto Toledo", "Matias Gonzalez"]}, {"ronda": 3, "fila": 38, "jugadores": ["Nicolás de Luca", "Brian Barbieris"]}, {"ronda": 3, "fila": 54, "jugadores": ["Horacio Jerez", "Carly Lucio"]}, {"ronda": 4, "fila": 14, "jugadores": []}, {"ronda": 4, "fila": 46, "jugadores": []}, {"ronda": 5, "fila": 30, "jugadores": [], "nota": "Domingo 13"}], "enlaces": [{"de": [0, 1], "a": 5}, {"de": [2, 3], "a": 7}, {"de": [4, 5], "a": 20}, {"de": [6, 7], "a": 21}, {"de": [8, 9], "a": 22}, {"de": [10, 11], "a": 23}, {"de": [12, 13], "a": 24}, {"de": [14, 15], "a": 25}, {"de": [16, 17], "a": 26}, {"de": [18, 19], "a": 27}, {"de": [20, 21], "a": 28}, {"de": [22, 23], "a": 29}, {"de": [24, 25], "a": 30}, {"de": [26, 27], "a": 31}, {"de": [28, 29], "a": 32}, {"de": [30, 31], "a": 33}, {"de": [32, 33], "a": 34}], "etiquetas": []}, {"categoria": "7ma", "rondas": ["Octavos", "Cuartos", "Semifinal", "Final", "Campeón"], "recuadros": [{"ronda": 0, "fila": 2, "jugadores": ["Sebastian Albertarelli", "Joaquin Soria"], "estado": "gana"}, {"ronda": 0, "fila": 6, "jugadores": ["Cesar Petit", "Gaston Bourren"], "estado": "pierde"}, {"ronda": 0, "fila": 11, "jugadores": ["Lucas Lopez", "Fede Ligorria"], "estado": "pierde"}, {"ronda": 0, "fila": 15, "jugadores": ["Gabriel Miranda", "Jose Negro"], "estado": "gana"}, {"ronda": 0, "fila": 20, "jugadores": ["Tobias Bussola", "Tomas Castano"], "estado": "pierde"}, {"ronda": 0, "fila": 24, "jugadores": ["Javier Stroia", "Javier Martinez"], "estado": "gana"}, {"ronda": 0, "fila": 28, "jugadores": ["Juan Marcos Carabajal", "Enzo Dolera"], "estado": "gana"}, {"ronda": 0, "fila": 32, "jugadores": ["Carlos Gaston Rodriguez", "Ariel Vergia"], "estado": "pierde"}, {"ronda": 1, "fila": 0, "jugadores": ["Gonzalo Fabro", "Gonzalo Calandra"]}, {"ronda": 1, "fila": 4, "jugadores": ["Sebastian Albertarelli", "Joaquin Soria"]}, {"ronda": 1, "fila": 9, "jugadores": ["Javier Arequipa", "Patricio Martinez"], "estado": "gana"}, {"ronda": 1, "fila": 13, "jugadores": ["Gabriel Miranda", "Jose Negro"], "estado": "pierde"}, {"ronda": 1, "fila": 18, "jugadores": ["Facundo Fragola", "Agustin Perelman"], "estado": "gana"}, {"ronda": 1, "fila": 22, "jugadores": ["Javier Stroia", "Javier Martinez"], "estado": "pierde"}, {"ronda": 1, "fila": 26, "jugadores": ["Guillermo Sena", "Fernando Bienneres"], "estado": "gana"}, {"ronda": 1, "fila": 30, "jugadores": ["Juan Marcos Carabajal", "Enzo Dolera"], "estado": "pierde"}, {"ronda": 2, "fila": 1, "jugadores": [], "nota": "Viernes 4"}, {"ronda": 2, "fila": 11, "jugadores": ["Javier Arequipa", "Patricio Martinez"]}, {"ronda": 2, "fila": 20, "jugadores": ["Facundo Fragola", "Agustin Perelman"]}, {"ronda": 2, "fila": 28, "jugadores": ["Guillermo Sena", "Fernando Bienneres"]}, {"ronda": 3, "fila": 6, "jugadores": []}, {"ronda": 3, "fila": 25, "jugadores": [], "nota": "Miércoles 9"}, {"ronda": 4, "fila": 15, "jugadores": [], "nota": "Domingo 13"}], "enlaces": [{"de": [0, 1], "a": 9}, {"de": [2, 3], "a": 11}, {"de": [4, 5], "a": 13}, {"de": [6, 7], "a": 15}, {"de": [8, 9], "a": 16}, {"de": [10, 11], "a": 17}, {"de": [12, 13], "a": 18}, {"de": [14, 15], "a": 19}, {"de": [16, 17], "a": 20}, {"de": [18, 19], "a": 21}, {"de": [20, 21], "a": 22}], "etiquetas": []}, {"categoria": "8va", "rondas": ["Octavos", "Cuartos", "Semifinal", "Final", "Campeón"], "recuadros": [{"ronda": 0, "fila": 2, "jugadores": ["Matias Scifo", "Fernando Camelino"], "estado": "gana"}, {"ronda": 0, "fila": 6, "jugadores": ["Raul Bianco", "Fernando Ramón López"], "estado": "pierde"}, {"ronda": 0, "fila": 11, "jugadores": ["Walter Brito", "Victor Herzkovich"], "estado": "gana"}, {"ronda": 0, "fila": 15, "jugadores": ["Carlos Maran", "Carlos Ariel Muñoz"], "estado": "pierde"}, {"ronda": 0, "fila": 28, "jugadores": ["Javier Tomkowicz", "Federico Trabucco"], "estado": "pierde"}, {"ronda": 0, "fila": 32, "jugadores": ["Juan Pablo Rios", "Ignacio Fernandez"], "estado": "gana"}, {"ronda": 1, "fila": 0, "jugadores": ["Matias Changala", "Nico Figer"], "estado": "gana"}, {"ronda": 1, "fila": 4, "jugadores": ["Matias Scifo", "Fernando Camelino"], "estado": "pierde"}, {"ronda": 1, "fila": 9, "jugadores": ["Alberto Pitronaci", "Marcos Barbagelatta"], "estado": "gana"}, {"ronda": 1, "fila": 13, "jugadores": ["Walter Brito", "Victor Herzkovich"], "estado": "pierde"}, {"ronda": 1, "fila": 18, "jugadores": ["Lazaro Donadio", "Leo Puntacarlo"], "estado": "gana"}, {"ronda": 1, "fila": 22, "jugadores": ["Osvaldo Gabriel Corvalan", "Silva Sergio"], "estado": "pierde"}, {"ronda": 1, "fila": 26, "jugadores": ["Francisco La Greca", "Juan Pablo Guagliardi"], "estado": "pierde"}, {"ronda": 1, "fila": 30, "jugadores": ["Juan Pablo Rios", "Tomas Netto"], "estado": "gana"}, {"ronda": 2, "fila": 2, "jugadores": ["Matias Changala", "Nico Figer"]}, {"ronda": 2, "fila": 11, "jugadores": ["Alberto Pitronaci", "Marcos Barbagelatta"]}, {"ronda": 2, "fila": 20, "jugadores": ["Lazaro Donadio", "Leo Puntacarlo"]}, {"ronda": 2, "fila": 28, "jugadores": ["Juan Pablo Rios", "Tomas Netto"]}, {"ronda": 3, "fila": 6, "jugadores": [], "nota": "Viernes 4"}, {"ronda": 3, "fila": 25, "jugadores": [], "nota": "Viernes 4"}, {"ronda": 4, "fila": 15, "jugadores": [], "nota": "Domingo 13"}], "enlaces": [{"de": [0, 1], "a": 7}, {"de": [2, 3], "a": 9}, {"de": [4, 5], "a": 13}, {"de": [6, 7], "a": 14}, {"de": [8, 9], "a": 15}, {"de": [10, 11], "a": 16}, {"de": [12, 13], "a": 17}, {"de": [14, 15], "a": 18}, {"de": [16, 17], "a": 19}, {"de": [18, 19], "a": 20}], "etiquetas": []}];
 /* foto: dejar "" si no hay */
@@ -652,12 +697,13 @@ $("#pager").addEventListener("click", e => { const b=e.target.closest("button[da
 
 let catP="";
 const d0=new Date(), HOY=[d0.getFullYear(),String(d0.getMonth()+1).padStart(2,"0"),String(d0.getDate()).padStart(2,"0")].join("-");
-function pintarPartidos(){
-  const lista=PARTIDOS.filter(p=>p.fecha>=HOY&&(!catP||p.categoria===catP));
-  $("#contador-p").innerHTML=`<b>${lista.length}</b> ${lista.length===1?"partido":"partidos"}`;
-  if(!lista.length){ $("#lista-partidos").innerHTML=`<p class="vacio"><strong>No hay partidos cargados${catP?" en "+esc(nombreCat(catP)):""}</strong>Volvé a mirar en unos días.</p>`; return; }
+function pintarPartidos(){ pintarListaPartidos(PARTIDOS, catP, "#contador-p", "#lista-partidos", nombreCat); }
+function pintarListaPartidos(TODOS, cat, cont, dest, nom){
+  const lista=TODOS.filter(p=>p.fecha>=HOY&&(!cat||p.categoria===cat));
+  $(cont).innerHTML=`<b>${lista.length}</b> ${lista.length===1?"partido":"partidos"}`;
+  if(!lista.length){ $(dest).innerHTML=`<p class="vacio"><strong>No hay partidos cargados${cat?" en "+esc(nom(cat)):""}</strong>Volvé a mirar en unos días.</p>`; return; }
   const dias=[...new Set(lista.map(p=>p.fecha))];
-  $("#lista-partidos").innerHTML = dias.map(f=>{
+  $(dest).innerHTML = dias.map(f=>{
     const delDia=lista.filter(p=>p.fecha===f), horas=[...new Set(delDia.map(p=>p.hora))].sort();
     return `<section class="dia"><h2>${esc(delDia[0].dia)}</h2>`+horas.map(h=>`<div class="turno"><time>${esc(h)}</time><div class="partidos">`+
       delDia.filter(p=>p.hora===h).map(p=>`<article class="partido"><div class="ptop">${p.fase?`<span class="fase">${esc(p.fase)}</span>`:""}<em class="cat">${esc(p.categoria)}</em></div><span class="pareja">${esc(p.pareja1)}</span><span class="vs">VS</span><span class="pareja">${esc(p.pareja2)}</span></article>`).join("")+`</div></div>`).join("")+`</section>`;
@@ -739,14 +785,40 @@ function pintarTenis(){
 }
 $("#cats-tenis").addEventListener("click",e=>{const b=e.target.closest("button[data-c]"); if(!b) return; catT=b.dataset.c; pintarTenis();});
 pintarTenis();
+/* ===== Tenis: jugadores y partidos ===== */
+const tst={q:"",cat:""};
+const tcats=()=>[...new Set(JUGADORES_TENIS.map(j=>j.categoria))];
+$("#tcat").innerHTML=`<option value="">Todas las categorías</option>`+tcats().map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join("");
+function pintarTJugadores(){
+  const L=JUGADORES_TENIS.filter(j=>(!tst.cat||j.categoria===tst.cat)&&(!tst.q||norm(completo(j)).includes(norm(tst.q)))).sort((a,b)=>completo(a).localeCompare(completo(b),"es"));
+  $("#tcontador").innerHTML=`<b>${L.length}</b> ${L.length===1?"jugador":"jugadores"}`;
+  $("#tgrilla").innerHTML=L.length?L.map(j=>`<li class="ficha"><span class="avatar">${esc(iniciales(j))}</span><div class="datos"><span class="deporte">Tenis · ${esc(j.categoria)}</span><h2>${esc(completo(j))}</h2></div><em class="cat">${esc(j.categoria)}</em></li>`).join("")
+    :`<li class="vacio"><strong>${JUGADORES_TENIS.length?"No encontramos jugadores":"Todavía no hay jugadores de tenis cargados"}</strong>${JUGADORES_TENIS.length?"Probá con otro nombre o elegí otra categoría.":"Volvé a mirar en unos días."}</li>`;
+}
+$("#tq").addEventListener("input",e=>{tst.q=e.target.value.trim(); pintarTJugadores();});
+$("#tcat").addEventListener("change",e=>{tst.cat=e.target.value; pintarTJugadores();});
+pintarTJugadores();
+let tcatP="";
+$("#tcatp").innerHTML=`<option value="">Todas las categorías</option>`+[...new Set(PARTIDOS_TENIS.map(p=>p.categoria))].map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join("");
+const pintarTPartidos=()=>pintarListaPartidos(PARTIDOS_TENIS, tcatP, "#tcontador-p", "#tlista-partidos", c=>c);
+$("#tcatp").addEventListener("change",e=>{tcatP=e.target.value; pintarTPartidos();});
+pintarTPartidos();
+const DEP_DE={jugadores:"padel",partidos:"padel",llaves:"padel",cronograma:"padel",tjugadores:"tenis",tpartidos:"tenis",tenis:"tenis"};
 function mostrar(v){
-  ["jugadores","partidos","llaves","tenis","cronograma"].forEach(x=>$("#vista-"+x).hidden=x!==v);
+  ["jugadores","partidos","llaves","tenis","cronograma","tjugadores","tpartidos"].forEach(x=>$("#vista-"+x).hidden=x!==v);
+  const dep=DEP_DE[v]||"padel";
+  document.querySelectorAll(".deportes a").forEach(a=>a.setAttribute("aria-current",a.dataset.deporte===dep?"true":"false"));
+  document.querySelectorAll(".tabs a").forEach(a=>a.hidden=a.dataset.dep!==dep);
   document.querySelectorAll(".tabs a").forEach(a=>a.toggleAttribute("aria-current",a.dataset.vista===v)&&a.setAttribute("aria-current","page"));
 }
+document.querySelector(".deportes").addEventListener("click",e=>{ const a=e.target.closest("a[data-deporte]"); if(!a) return; e.preventDefault(); mostrar(a.dataset.deporte==="tenis"?"tjugadores":"jugadores"); window.scrollTo(0,0); });
 document.querySelector(".tabs").addEventListener("click",e=>{ const a=e.target.closest("a[data-vista]"); if(!a) return; e.preventDefault(); mostrar(a.dataset.vista); window.scrollTo(0,0); });
 pintarPartidos();
-/* Links directos: #partidos, #llaves, #tenis, #cronograma, #4ta, #5ta, #6ta, #7ma, #8va */
-(function(){ const h=decodeURIComponent((location.hash||"").slice(1)).toLowerCase(); if(CATEGORIAS.some(c=>c[0]===h)){ state.cat=h; $("#cat").value=h; } mostrar(["partidos","llaves","tenis","cronograma"].includes(h)?h:"jugadores"); })();
+/* Links directos: #padel, #partidos, #llaves, #cronograma, #tenis, #tenis-partidos, #tenis-llaves, #4ta ... #8va */
+(function(){ const h=decodeURIComponent((location.hash||"").slice(1)).toLowerCase();
+  if(CATEGORIAS.some(c=>c[0]===h)){ state.cat=h; $("#cat").value=h; }
+  const R={partidos:"partidos",llaves:"llaves",cronograma:"cronograma",tenis:"tjugadores","tenis-jugadores":"tjugadores","tenis-partidos":"tpartidos","tenis-llaves":"tenis"};
+  mostrar(R[h]||"jugadores"); })();
 render();
 </script>
 </body>
