@@ -77,6 +77,20 @@ img{max-width:100%}
 button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--rojo);outline-offset:2px}
 
 @media (min-width:561px){.barra-2{grid-template-columns:2fr 1fr}}
+.marca{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none}
+.portada .wrap{padding-block:40px 24px}
+.portada h1{margin:4px 0 6px;font:800 clamp(2rem,7vw,3.2rem)/1.05 var(--display);letter-spacing:-.02em}
+.portada .sub{margin:0 0 24px;color:var(--muted);max-width:60ch}
+.elegir{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.opcion{position:relative;display:flex;flex-direction:column;gap:6px;padding:28px 24px;border-radius:16px;background:var(--rojo-hondo);color:var(--on-rojo);text-decoration:none;min-height:150px;justify-content:flex-end;overflow:hidden}
+.opcion::before{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;background:url(logo-white.png) center/contain no-repeat;opacity:.12}
+.opcion+.opcion{background:var(--fg);color:var(--bg)}
+.opcion+.opcion::before{filter:invert(1);opacity:.08}
+.op-t{font:800 2rem/1 var(--display);letter-spacing:.02em;text-transform:uppercase}
+.op-d{font:600 .9rem var(--body);opacity:.85;padding-right:40px}
+.op-f{position:absolute;right:22px;bottom:22px;font:800 1.6rem var(--display)}
+.opcion:hover .op-f{transform:translateX(4px)}
+.opcion:focus-visible{outline:3px solid var(--rojo);outline-offset:3px}
 .deportes{background:var(--rojo-hondo)}
 .deportes .wrap{display:flex;gap:8px;padding-block:0 12px}
 .deportes a{flex:1;max-width:220px;text-align:center;text-decoration:none;font:800 1rem var(--display);letter-spacing:.04em;text-transform:uppercase;color:var(--on-rojo);padding:10px 14px;border-radius:10px;border:1.5px solid rgba(255,255,255,.35)}
@@ -159,7 +173,7 @@ footer b{color:var(--fg);font-weight:600}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap"><img src="logo-white.png" alt=""><b>Atlético Pádel y Tenis</b></div></header>
+<header class="top"><div class="wrap"><a href="#inicio" class="marca" id="ir-inicio"><img src="logo-white.png" alt=""><b>Atlético Pádel y Tenis</b></a></div></header>
 <nav class="deportes" aria-label="Deporte"><div class="wrap">
   <a href="#padel" data-deporte="padel">Pádel</a>
   <a href="#tenis" data-deporte="tenis">Tenis</a>
@@ -174,7 +188,27 @@ footer b{color:var(--fg);font-weight:600}
   <a href="#tenis-llaves" data-vista="tenis" data-dep="tenis">Llaves</a>
 </div></nav>
 
-<div id="vista-jugadores">
+<div id="vista-inicio" hidden>
+<section class="portada"><div class="wrap">
+  <p class="eyebrow">Atlético Pádel y Tenis</p>
+  <h1>¿Qué querés ver?</h1>
+  <p class="sub">Jugadores, partidos, llaves de los torneos y actividades del club.</p>
+  <div class="elegir">
+    <a href="#padel" class="opcion" data-ir="jugadores">
+      <span class="op-t">Pádel</span>
+      <span class="op-d">Jugadores · Partidos · Llaves · Cronograma</span>
+      <span class="op-f" aria-hidden="true">→</span>
+    </a>
+    <a href="#tenis" class="opcion" data-ir="tjugadores">
+      <span class="op-t">Tenis</span>
+      <span class="op-d">Jugadores · Partidos · Llaves</span>
+      <span class="op-f" aria-hidden="true">→</span>
+    </a>
+  </div>
+</div></section>
+</div>
+
+<div id="vista-jugadores" hidden>
 <section class="intro"><div class="wrap">
   <p class="eyebrow">Pádel · Comunidad del club</p>
   <h1>Jugadores</h1>
@@ -803,14 +837,17 @@ $("#tcatp").innerHTML=`<option value="">Todas las categorías</option>`+[...new 
 const pintarTPartidos=()=>pintarListaPartidos(PARTIDOS_TENIS, tcatP, "#tcontador-p", "#tlista-partidos", c=>c);
 $("#tcatp").addEventListener("change",e=>{tcatP=e.target.value; pintarTPartidos();});
 pintarTPartidos();
-const DEP_DE={jugadores:"padel",partidos:"padel",llaves:"padel",cronograma:"padel",tjugadores:"tenis",tpartidos:"tenis",tenis:"tenis"};
+const DEP_DE={inicio:"",jugadores:"padel",partidos:"padel",llaves:"padel",cronograma:"padel",tjugadores:"tenis",tpartidos:"tenis",tenis:"tenis"};
 function mostrar(v){
-  ["jugadores","partidos","llaves","tenis","cronograma","tjugadores","tpartidos"].forEach(x=>$("#vista-"+x).hidden=x!==v);
-  const dep=DEP_DE[v]||"padel";
+  ["inicio","jugadores","partidos","llaves","tenis","cronograma","tjugadores","tpartidos"].forEach(x=>$("#vista-"+x).hidden=x!==v);
+  const dep=DEP_DE[v]??"padel";
+  $(".deportes").hidden=!dep; $(".tabs").hidden=!dep;
   document.querySelectorAll(".deportes a").forEach(a=>a.setAttribute("aria-current",a.dataset.deporte===dep?"true":"false"));
   document.querySelectorAll(".tabs a").forEach(a=>a.hidden=a.dataset.dep!==dep);
   document.querySelectorAll(".tabs a").forEach(a=>a.toggleAttribute("aria-current",a.dataset.vista===v)&&a.setAttribute("aria-current","page"));
 }
+$("#vista-inicio").addEventListener("click",e=>{ const a=e.target.closest("a[data-ir]"); if(!a) return; e.preventDefault(); mostrar(a.dataset.ir); window.scrollTo(0,0); });
+$("#ir-inicio").addEventListener("click",e=>{ e.preventDefault(); mostrar("inicio"); window.scrollTo(0,0); });
 document.querySelector(".deportes").addEventListener("click",e=>{ const a=e.target.closest("a[data-deporte]"); if(!a) return; e.preventDefault(); mostrar(a.dataset.deporte==="tenis"?"tjugadores":"jugadores"); window.scrollTo(0,0); });
 document.querySelector(".tabs").addEventListener("click",e=>{ const a=e.target.closest("a[data-vista]"); if(!a) return; e.preventDefault(); mostrar(a.dataset.vista); window.scrollTo(0,0); });
 pintarPartidos();
@@ -818,7 +855,7 @@ pintarPartidos();
 (function(){ const h=decodeURIComponent((location.hash||"").slice(1)).toLowerCase();
   if(CATEGORIAS.some(c=>c[0]===h)){ state.cat=h; $("#cat").value=h; }
   const R={partidos:"partidos",llaves:"llaves",cronograma:"cronograma",tenis:"tjugadores","tenis-jugadores":"tjugadores","tenis-partidos":"tpartidos","tenis-llaves":"tenis"};
-  mostrar(R[h]||"jugadores"); })();
+  mostrar(R[h]||(h==="padel"||h==="jugadores"?"jugadores":"inicio")); })();
 render();
 </script>
 </body>
