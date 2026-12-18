@@ -114,6 +114,20 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 .partido .vs{font:700 .72rem var(--display);letter-spacing:.12em;color:var(--muted)}
 @media (max-width:480px){.turno{grid-template-columns:1fr;gap:4px}.turno time{padding-top:6px}}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
+.zonas{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));padding-bottom:32px}
+.zona{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.zona h2{margin:0 0 10px;font:800 1.2rem/1.2 var(--display)}
+.zona ol{margin:0 0 12px;padding:0;list-style:none;display:grid;gap:6px}
+.zona ol li{display:grid;grid-template-columns:24px 1fr;gap:8px;align-items:baseline;font-weight:600}
+.zona ol li span{color:var(--rojo);font:800 .95rem var(--display)}
+.zona h3{margin:0 0 6px;font:700 .8rem var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.zona ul{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.zona ul li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:.92rem}
+.zona ul li b{font-family:var(--display)}
+.zona ul li b small{font-weight:600;color:var(--muted)}
+.zona ul li em{white-space:nowrap}
+.zona ul li em{font-style:normal;color:var(--muted);text-align:right}
+.zona ul li.fijo em{color:var(--fg);font-weight:600}
 .chip{appearance:none;border:1.5px solid var(--line);background:var(--surface);color:var(--fg);font:600 .92rem var(--display);padding:8px 14px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
 .chip i{width:10px;height:10px;border-radius:50%;background:var(--c,var(--muted))}
 .chip[aria-pressed="true"]{background:var(--fg);border-color:var(--fg);color:var(--bg)}
@@ -184,6 +198,7 @@ footer b{color:var(--fg);font-weight:600}
   <a href="#partidos" data-vista="partidos" data-dep="padel">Partidos</a>
   <a href="#llaves" data-vista="llaves" data-dep="padel">Llaves</a>
   <a href="#cronograma" data-vista="cronograma" data-dep="padel">Cronograma</a>
+  <a href="#damas" data-vista="damas" data-dep="padel">Torneo Damas</a>
   <a href="#tenis-jugadores" data-vista="tjugadores" data-dep="tenis">Jugadores</a>
   <a href="#tenis-partidos" data-vista="tpartidos" data-dep="tenis">Partidos</a>
   <a href="#tenis-llaves" data-vista="tenis" data-dep="tenis">Llaves</a>
@@ -314,6 +329,18 @@ footer b{color:var(--fg);font-weight:600}
 <main class="wrap" id="lista-crono"></main>
 </div>
 
+<div id="vista-damas" hidden>
+<section class="intro"><div class="wrap">
+  <p class="eyebrow">Damas del Millón</p>
+  <h1>Torneo Damas</h1>
+  <p class="sub">Fase de zonas: las parejas de cada zona y cuándo se juega cada partido.</p>
+</div></section>
+<section class="filtros"><div class="wrap">
+  <div class="chips" id="cats-damas" role="group" aria-label="Categoría"></div>
+</div></section>
+<main class="wrap zonas" id="lista-damas"></main>
+</div>
+
 <div id="vista-tcrono" hidden>
 <section class="intro"><div class="wrap">
   <p class="eyebrow">Tenis</p>
@@ -359,6 +386,7 @@ const PARTIDOS = [
   {"fecha": "2026-12-09", "dia": "Miércoles 9", "hora": "21:30", "categoria": "5ta", "pareja1": "Fer Cardenas / Fede Arias", "pareja2": "Santi Bianchi / Diego Guarniolo", "fase": "Cuartos de final"}
 ];
 /* Cronograma semanal: copiado de la hoja "CRONOGRAMA" (dia: 0 = lunes) */
+const ZONAS_DAMAS = [{"categoria": "6ta", "zonas": [{"nombre": "Zona A", "parejas": [["Antonela Scarone", "Antonela Porchetto"], ["Aldana Lepratto", "Belén Barone"], ["Juliera Iacarino", "Milena Lopez"]], "partidos": [{"a": 0, "b": 1, "cuando": "Domingo · 11:00"}, {"a": 0, "b": 2, "cuando": ""}, {"a": 1, "b": 2, "cuando": ""}]}, {"nombre": "Zona B", "parejas": [["Betiana Sacullo", "Karen Serial"], ["Camila Maciarello", "Verónica Schinoni"], ["Lorena Ledesma", "Vanesa Tamayo"], ["Mariana Mendez", "Paloma Angeles"]], "partidos": [{"a": 0, "b": 1, "cuando": ""}, {"a": 0, "b": 2, "cuando": ""}, {"a": 0, "b": 3, "cuando": ""}, {"a": 1, "b": 2, "cuando": ""}, {"a": 1, "b": 3, "cuando": ""}, {"a": 2, "b": 3, "cuando": ""}]}, {"nombre": "Zona C", "parejas": [["Yanina Benmaor", "Luciana Ferreiros"], ["Eliana Castaño", "Leticia Navarro"], ["Fara Precentado", "Salomé Griguelo"]], "partidos": [{"a": 0, "b": 1, "cuando": "Lunes · 18:00"}, {"a": 0, "b": 2, "cuando": ""}, {"a": 1, "b": 2, "cuando": ""}]}, {"nombre": "Zona D", "parejas": [["Camila Dominguez Berio", "Paula Laspeñas"], ["Valentina Seraniti", "Karina Lazcano"], ["Johanna Guebara", "Daiana Salatino"]], "partidos": [{"a": 0, "b": 1, "cuando": ""}, {"a": 0, "b": 2, "cuando": "Miércoles · 21:00"}, {"a": 1, "b": 2, "cuando": ""}]}]}, {"categoria": "7ma", "zonas": [{"nombre": "Zona A", "parejas": [["Melina Friguglietti", "Luciana Brossy"], ["Natalia Albornoz", "Daniela Pesichini"], ["Luli Paoli", "Fiona Olliver"]], "partidos": [{"a": 0, "b": 1, "cuando": "Domingo · 16:00"}, {"a": 0, "b": 2, "cuando": ""}, {"a": 1, "b": 2, "cuando": ""}]}, {"nombre": "Zona B", "parejas": [["Sheila Melo", "Nadia Zerrizuela"], ["Maria Pia Misigoj", "Evangelina Rodriguez"], ["Paula Bombardieri", "Mercedes Amado Cattanneo"]], "partidos": [{"a": 0, "b": 1, "cuando": "Domingo · 15:00"}, {"a": 0, "b": 2, "cuando": ""}, {"a": 1, "b": 2, "cuando": ""}]}, {"nombre": "Zona C", "parejas": [["Maria Ventura", "Alejandra Murano"], ["Daniela Manzella", "Sylvia Vattuone"], ["Stella Guzmán", "Agostina Di Cosco"]], "partidos": [{"a": 0, "b": 1, "cuando": "Domingo · 9:30"}, {"a": 0, "b": 2, "cuando": ""}, {"a": 1, "b": 2, "cuando": ""}]}, {"nombre": "Zona D", "parejas": [["Daniela Navarro", "Tamara Decima"], ["Natalia Coria", "Flor Bola"], ["Sabrina Diaz", "Celina Unzue"]], "partidos": [{"a": 0, "b": 1, "cuando": "Domingo · 9:00"}, {"a": 0, "b": 2, "cuando": ""}, {"a": 1, "b": 2, "cuando": ""}]}, {"nombre": "Zona E", "parejas": [["Agustina Iaccarino", "Melany Ribero"], ["Noelia Verónica Lemus", "María Maffi"], ["Julia Deget", "Laura Oubel"]], "partidos": [{"a": 0, "b": 1, "cuando": "Lunes · 18:00"}, {"a": 0, "b": 2, "cuando": ""}, {"a": 1, "b": 2, "cuando": ""}]}]}, {"categoria": "8va", "zonas": [{"nombre": "Zona A", "parejas": [["Julieta Coria", "Mariana Carera"], ["Vanina Godoy", "Patricia Manzoni"], ["Candela Real Salas", "Delfina Ugalde"], ["Lorena", "Natalia"]], "partidos": [{"a": 0, "b": 1, "cuando": "Viernes 18 · 18:00"}, {"a": 0, "b": 2, "cuando": ""}, {"a": 0, "b": 3, "cuando": ""}, {"a": 1, "b": 2, "cuando": ""}, {"a": 1, "b": 3, "cuando": ""}, {"a": 2, "b": 3, "cuando": "Sábado 26 · 15:00"}]}, {"nombre": "Zona B", "parejas": [["María Santaliz", "Antonia Santaliz"], ["Claudia Zakhem", "Melisa Fernández Nieto"], ["Mariana Mancini", "Anita Larriva"]], "partidos": [{"a": 0, "b": 1, "cuando": "Martes 22 · 21:00"}, {"a": 0, "b": 2, "cuando": ""}, {"a": 1, "b": 2, "cuando": ""}]}, {"nombre": "Zona C", "parejas": [["Vanina Ferreiro", "Carolina Osuna"], ["Centurión Patricia Magali", "Analia Pannunzio"], ["Micaela Zequin", "Geraldine Barbieris"], ["Noelia Kulich", "Lucia Arias"]], "partidos": [{"a": 0, "b": 1, "cuando": "Martes 22 · 21:00"}, {"a": 0, "b": 2, "cuando": ""}, {"a": 0, "b": 3, "cuando": ""}, {"a": 1, "b": 2, "cuando": ""}, {"a": 1, "b": 3, "cuando": ""}, {"a": 2, "b": 3, "cuando": "Domingo · 18:00"}]}]}];
 const CRONOGRAMA_TENIS = [
   {"dia": 1, "desde": "18:00", "hasta": "20:00", "tipo": "Escuela", "detalle": "ESCUELA DE TENIS"},
   {"dia": 3, "desde": "18:00", "hasta": "20:00", "tipo": "Escuela", "detalle": "ESCUELA DE TENIS"}
@@ -782,6 +810,17 @@ pintarCrono();
 }
 crono(CRONOGRAMA,"#tipos","#lista-crono");
 crono(CRONOGRAMA_TENIS,"#ttipos","#tlista-crono");
+let catD="";
+const corto = p => p.map(n=>n.trim().split(/\s+/).slice(-1)[0]).join("/");
+function pintarDamas(){
+  if(!ZONAS_DAMAS.length){ $("#cats-damas").innerHTML=""; $("#lista-damas").innerHTML=`<p class="vacio"><strong>Todavía no hay zonas cargadas</strong>Volvé a mirar en unos días.</p>`; return; }
+  if(!ZONAS_DAMAS.some(b=>b.categoria===catD)) catD=ZONAS_DAMAS[0].categoria;
+  $("#cats-damas").innerHTML=ZONAS_DAMAS.map(b=>`<button type="button" class="chip" data-c="${esc(b.categoria)}" aria-pressed="${b.categoria===catD}">${esc(nombreCat(b.categoria))}</button>`).join("");
+  const b=ZONAS_DAMAS.find(b=>b.categoria===catD);
+  $("#lista-damas").innerHTML=b.zonas.map(z=>`<section class="zona"><h2>${esc(z.nombre)}</h2><ol>${z.parejas.map((p,i)=>`<li><span>${i+1}</span>${esc(p.join(" / "))}</li>`).join("")}</ol><h3>Partidos</h3><ul>${z.partidos.map(p=>`<li class="${p.cuando?"fijo":""}"><b>${esc(corto(z.parejas[p.a]))} <small>vs</small> ${esc(corto(z.parejas[p.b]))}</b><em>${esc(p.cuando||"A confirmar")}</em></li>`).join("")}</ul></section>`).join("");
+}
+$("#cats-damas").addEventListener("click",e=>{const x=e.target.closest("button[data-c]"); if(!x) return; catD=x.dataset.c; pintarDamas();});
+pintarDamas();
 let catL="";
 const apellidos = p => new Set(p.map(n=>norm(n).trim().split(/\s+/).pop()));
 const mismaPareja = (p, txt) => { const a=apellidos(p), b=new Set(txt.split(" / ").map(n=>norm(n).trim().split(/\s+/).pop())); return [...a].every(x=>b.has(x)); };
@@ -854,9 +893,9 @@ $("#tcatp").innerHTML=`<option value="">Todas las categorías</option>`+[...new 
 const pintarTPartidos=()=>pintarListaPartidos(PARTIDOS_TENIS, tcatP, "#tcontador-p", "#tlista-partidos", c=>c);
 $("#tcatp").addEventListener("change",e=>{tcatP=e.target.value; pintarTPartidos();});
 pintarTPartidos();
-const DEP_DE={inicio:"",jugadores:"padel",partidos:"padel",llaves:"padel",cronograma:"padel",tjugadores:"tenis",tpartidos:"tenis",tenis:"tenis",tcrono:"tenis"};
+const DEP_DE={inicio:"",jugadores:"padel",partidos:"padel",llaves:"padel",cronograma:"padel",damas:"padel",tjugadores:"tenis",tpartidos:"tenis",tenis:"tenis",tcrono:"tenis"};
 function mostrar(v){
-  ["inicio","jugadores","partidos","llaves","tenis","cronograma","tjugadores","tpartidos","tcrono"].forEach(x=>$("#vista-"+x).hidden=x!==v);
+  ["inicio","jugadores","partidos","llaves","tenis","cronograma","tjugadores","tpartidos","tcrono","damas"].forEach(x=>$("#vista-"+x).hidden=x!==v);
   const dep=DEP_DE[v]??"padel";
   $(".deportes").hidden=!dep; $(".tabs").hidden=!dep;
   document.querySelectorAll(".deportes a").forEach(a=>a.setAttribute("aria-current",a.dataset.deporte===dep?"true":"false"));
@@ -871,7 +910,7 @@ pintarPartidos();
 /* Links directos: #padel, #partidos, #llaves, #cronograma, #tenis, #tenis-partidos, #tenis-llaves, #4ta ... #8va */
 (function(){ const h=decodeURIComponent((location.hash||"").slice(1)).toLowerCase();
   if(CATEGORIAS.some(c=>c[0]===h)){ state.cat=h; $("#cat").value=h; }
-  const R={partidos:"partidos",llaves:"llaves",cronograma:"cronograma",tenis:"tjugadores","tenis-jugadores":"tjugadores","tenis-partidos":"tpartidos","tenis-llaves":"tenis","tenis-cronograma":"tcrono"};
+  const R={partidos:"partidos",llaves:"llaves",cronograma:"cronograma",damas:"damas",tenis:"tjugadores","tenis-jugadores":"tjugadores","tenis-partidos":"tpartidos","tenis-llaves":"tenis","tenis-cronograma":"tcrono"};
   mostrar(R[h]||(h==="padel"||h==="jugadores"?"jugadores":"inicio")); })();
 render();
 </script>
